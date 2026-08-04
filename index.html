@@ -1,1 +1,373 @@
-Hola mundo
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Préstamos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .calculator {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .plazo-opciones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .plazo-opcion {
+            position: relative;
+        }
+
+        .plazo-opcion input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .plazo-opcion label {
+            display: block;
+            padding: 14px 16px;
+            background: #f5f5f5;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .plazo-opcion input:checked + label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .plazo-opcion label:hover {
+            border-color: #667eea;
+        }
+
+        .btn-calcular {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-calcular:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-calcular:active {
+            transform: translateY(0);
+        }
+
+        .resultado {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .resultado.mostrar {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resultado h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+
+        .resultado-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .resultado-item:last-child {
+            border-bottom: none;
+        }
+
+        .resultado-item .label {
+            color: #666;
+        }
+
+        .resultado-item .value {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .resultado-item.destacado {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 15px -15px;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .resultado-item.destacado .label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .resultado-item.destacado .value {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .tasa-info {
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #e8eaff;
+            border-radius: 8px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .tasa-info strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 400px) {
+            .plazo-opciones {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Simulador de Préstamos</h1>
+            <p>Calculá tu cuota mensual con tasas competitivas</p>
+        </div>
+        
+        <div class="calculator">
+            <div class="form-group">
+                <label for="monto">Monto del Préstamo ($)</label>
+                <input type="number" id="monto" placeholder="Ej: 100000" min="1000" step="1000">
+            </div>
+
+            <div class="form-group">
+                <label>Plazo (meses)</label>
+                <div class="plazo-opciones">
+                    <div class="plazo-opcion">
+                        <input type="radio" name="plazo" id="plazo1" value="1">
+                        <label for="plazo1">1 mes</label>
+                    </div>
+                    <div class="plazo-opcion">
+                        <input type="radio" name="plazo" id="plazo6" value="6" checked>
+                        <label for="plazo6">6 meses</label>
+                    </div>
+                    <div class="plazo-opcion">
+                        <input type="radio" name="plazo" id="plazo12" value="12">
+                        <label for="plazo12">12 meses</label>
+                    </div>
+                    <div class="plazo-opcion">
+                        <input type="radio" name="plazo" id="plazo18" value="18">
+                        <label for="plazo18">18 meses</label>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-calcular" onclick="calcularPrestamo()">Calcular Cuota</button>
+
+            <div id="resultado" class="resultado">
+                <h2>📊 Resultado de tu Simulación</h2>
+                
+                <div class="resultado-item">
+                    <span class="label">Monto solicitado</span>
+                    <span class="value" id="res-monto">-</span>
+                </div>
+                
+                <div class="resultado-item">
+                    <span class="label">Plazo elegido</span>
+                    <span class="value" id="res-plazo">-</span>
+                </div>
+                
+                <div class="resultado-item">
+                    <span class="label">Tasa TNA</span>
+                    <span class="value">17.5%</span>
+                </div>
+                
+                <div class="resultado-item">
+                    <span class="label">Tasa Mensual (TEM)</span>
+                    <span class="value" id="res-tem">-</span>
+                </div>
+                
+                <div class="resultado-item">
+                    <span class="label">Total intereses</span>
+                    <span class="value" id="res-intereses">-</span>
+                </div>
+                
+                <div class="resultado-item">
+                    <span class="label">Monto total a devolver</span>
+                    <span class="value" id="res-total">-</span>
+                </div>
+                
+                <div class="resultado-item destacado">
+                    <span class="label">💰 Cuota mensual</span>
+                    <span class="value" id="res-cuota">-</span>
+                </div>
+            </div>
+
+            <div class="tasa-info">
+                <strong>Tasa TNA: 17.5%</strong> — Financiación disponible en 1, 6, 12 y 18 meses
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value);
+        }
+
+        function calcularPrestamo() {
+            const monto = parseFloat(document.getElementById('monto').value);
+            const plazos = document.getElementsByName('plazo');
+            let plazo = 6;
+            
+            for (const p of plazos) {
+                if (p.checked) {
+                    plazo = parseInt(p.value);
+                    break;
+                }
+            }
+
+            if (!monto || monto < 1000) {
+                alert('Por favor, ingresá un monto válido (mínimo $1,000)');
+                return;
+            }
+
+            // Tasa TNA 17.5%
+            const TNA = 17.5;
+            const TEM = TNA / 12 / 100; // Tasa Efectiva Mensual
+
+            // Cálculo de cuota por sistema francés
+            const cuota = monto * (TEM * Math.pow(1 + TEM, plazo)) / (Math.pow(1 + TEM, plazo) - 1);
+            
+            const totalAPagar = cuota * plazo;
+            const totalIntereses = totalAPagar - monto;
+
+            // Mostrar resultados
+            document.getElementById('res-monto').textContent = formatCurrency(monto);
+            document.getElementById('res-plazo').textContent = plazo + ' meses';
+            document.getElementById('res-tem').textContent = (TEM * 100).toFixed(4) + '%';
+            document.getElementById('res-intereses').textContent = formatCurrency(totalIntereses);
+            document.getElementById('res-total').textContent = formatCurrency(totalAPagar);
+            document.getElementById('res-cuota').textContent = formatCurrency(cuota);
+
+            // Mostrar el contenedor de resultados
+            document.getElementById('resultado').classList.add('mostrar');
+        }
+
+        // Permitir calcular con Enter
+        document.getElementById('monto').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calcularPrestamo();
+            }
+        });
+    </script>
+</body>
+</html>
