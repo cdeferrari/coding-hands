@@ -1,1 +1,1482 @@
-Hola mundo esto es develop
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiBilletera - Tu billetera digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange-primary: #FF6B00;
+      --orange-light: #FF8C33;
+      --orange-dark: #E55A00;
+      --orange-glow: rgba(255, 107, 0, 0.15);
+      --black: #0D0D0D;
+      --white: #FFFFFF;
+      --gray-100: #F7F7F7;
+      --gray-200: #E8E8E8;
+      --gray-400: #A0A0A0;
+      --gray-600: #666666;
+      --gray-800: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--gray-100);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--orange-primary);
+      border-radius: 5px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.3);
+    }
+
+    .logo-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--black);
+    }
+
+    .logo-text span {
+      color: var(--orange-primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-600);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--orange-primary);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--black);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      padding: 1.25rem;
+      min-width: 240px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--orange-glow);
+      color: var(--orange-primary);
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.875rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border: 2px solid var(--gray-200);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange-primary);
+      color: var(--orange-primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 107, 0, 0.45);
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .menu-toggle span {
+      width: 28px;
+      height: 2px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 4rem;
+      background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 150%;
+      background: radial-gradient(ellipse, rgba(255, 107, 0, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--orange-primary);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--gray-600);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      position: relative;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-phone {
+      max-width: 100%;
+      filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.15));
+    }
+
+    .floating-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .floating-card.card-1 {
+      top: 15%;
+      right: -10%;
+      animation-delay: 0s;
+    }
+
+    .floating-card.card-2 {
+      bottom: 20%;
+      left: -5%;
+      animation-delay: 1s;
+    }
+
+    .floating-card.card-3 {
+      bottom: 5%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .card-icon.green { background: #E8F5E9; }
+    .card-icon.orange { background: var(--orange-glow); }
+    .card-icon.blue { background: #E3F2FD; }
+
+    .card-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .card-info p {
+      font-size: 0.8rem;
+      color: var(--gray-400);
+    }
+
+    /* Promos Section */
+    .promos {
+      padding: 5rem 2rem;
+      background: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--orange-glow);
+      color: var(--orange-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+    }
+
+    .promos-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+      transition: all 0.4s ease;
+      border: 1px solid var(--gray-100);
+    }
+
+    .promo-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .promo-image {
+      height: 200px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-image::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+    }
+
+    .promo-content {
+      padding: 1.75rem;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: var(--orange-glow);
+      color: var(--orange-primary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .promo-content h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .promo-content p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .promo-content a {
+      color: var(--orange-primary);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.2s ease;
+    }
+
+    .promo-content a:hover {
+      gap: 0.75rem;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 6rem 2rem;
+      background: var(--gray-100);
+    }
+
+    .features-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .feature-card:hover {
+      border-color: var(--orange-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(255, 107, 0, 0.1);
+    }
+
+    .feature-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2rem;
+      color: var(--white);
+      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+    }
+
+    .feature-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+    }
+
+    /* Account Section */
+    .account {
+      padding: 6rem 2rem;
+      background: var(--white);
+    }
+
+    .account-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .account-text h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .account-text p {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .account-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .account-feature {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .account-feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--orange-glow);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .account-feature-text h4 {
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.25rem;
+    }
+
+    .account-feature-text p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      margin: 0;
+    }
+
+    .account-image {
+      position: relative;
+    }
+
+    .account-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.12);
+      position: relative;
+      z-index: 1;
+    }
+
+    .account-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .account-card-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--orange-primary);
+    }
+
+    .account-card-number {
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      color: var(--gray-400);
+    }
+
+    .account-card-balance {
+      margin-bottom: 2rem;
+    }
+
+    .account-card-balance label {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+    }
+
+    .account-card-balance h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .account-card-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .account-card-action {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--gray-100);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .account-card-action:hover {
+      background: var(--orange-glow);
+    }
+
+    .account-card-action span {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .account-card-action small {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-dark));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 60%;
+      height: 150%;
+      background: radial-gradient(ellipse, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    }
+
+    .cta-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--orange-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-outline-white:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 5rem 2rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-light));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    .footer-logo-text {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .footer-brand p {
+      color: var(--gray-400);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .app-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .app-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .app-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .app-btn-icon {
+      font-size: 1.5rem;
+    }
+
+    .app-btn-text small {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .app-btn-text span {
+      display: block;
+      font-weight: 600;
+    }
+
+    .footer-column h4 {
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      color: var(--white);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-column a {
+      color: var(--gray-400);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--orange-primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      color: var(--gray-400);
+      font-size: 0.85rem;
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .footer-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--gray-400);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+
+      .header-cta .btn-outline {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .hero p {
+        margin: 0 auto 2rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        display: none;
+      }
+
+      .promos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .account-content {
+        grid-template-columns: 1fr;
+      }
+
+      .account-image {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .cta h2 {
+        font-size: 2.25rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-brand {
+        grid-column: span 1;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Animations on scroll */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-content">
+      <a href="#" class="logo">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">Mi<span>Billetera</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li class="dropdown">
+            <a href="#">Tarjetas</a>
+            <div class="dropdown-content">
+              <a href="#">Tarjeta de crédito</a>
+              <a href="#">Tarjeta de débito</a>
+              <a href="#">Resumen de tarjeta</a>
+              <a href="#">Financiación</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#">Préstamos</a>
+            <div class="dropdown-content">
+              <a href="#">Préstamos online</a>
+              <a href="#">Para emprendedores</a>
+              <a href="#">Cuotas sin tarjeta</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#">Cuenta</a>
+            <div class="dropdown-content">
+              <a href="#">Cuenta en pesos</a>
+              <a href="#">Cuenta remunerada</a>
+              <a href="#">Cuenta dólar</a>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a href="#">Inversiones</a>
+            <div class="dropdown-content">
+              <a href="#">Frascos</a>
+              <a href="#">Dólar</a>
+              <a href="#">Plazo fijo</a>
+            </div>
+          </li>
+          <li><a href="#">Promociones</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <a href="#" class="btn btn-outline">Iniciar sesión</a>
+        <a href="#" class="btn btn-primary">Abrir cuenta</a>
+      </div>
+
+      <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          Nueva versión disponible
+        </div>
+        <h1>Tu dinero, <span>tu control</span></h1>
+        <p>Manejá tu platita desde una sola app. Pagá, transferí, invertí y hacé rendir tus pesos sin complicaciones.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">Quiero ser cliente</a>
+          <a href="#" class="btn btn-outline">Conocer más</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <svg class="hero-phone" viewBox="0 0 300 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="260" height="560" rx="40" fill="#1a1a1a"/>
+          <rect x="25" y="25" width="250" height="550" rx="35" fill="white"/>
+          <rect x="100" y="45" width="100" height="25" rx="12" fill="#1a1a1a"/>
+          <rect x="100" y="50" width="100" height="15" rx="7" fill="#1a1a1a"/>
+          <!-- App content simulation -->
+          <rect x="45" y="90" width="210" height="60" rx="12" fill="#FFF5EB"/>
+          <text x="55" y="115" fill="#666" font-size="10" font-family="sans-serif">Tu saldo disponible</text>
+          <text x="55" y="138" fill="#1a1a1a" font-size="22" font-weight="bold" font-family="sans-serif">$1,250,000</text>
+          <!-- Card -->
+          <rect x="45" y="170" width="210" height="120" rx="16" fill="url(#gradient)"/>
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FF6B00"/>
+              <stop offset="100%" style="stop-color:#FF8C33"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="250" r="25" fill="rgba(255,255,255,0.3)"/>
+          <text x="55" y="210" fill="white" font-size="12" font-family="sans-serif">MiBilletera</text>
+          <text x="55" y="265" fill="white" font-size="14" font-family="monospace" letter-spacing="2">•••• •••• •••• 4589</text>
+          <!-- Actions -->
+          <circle cx="85" cy="330" r="28" fill="#FFF5EB"/>
+          <text x="85" y="335" text-anchor="middle" font-size="20">📤</text>
+          <text x="85" y="370" text-anchor="middle" font-size="10" fill="#666">Enviar</text>
+          <circle cx="150" cy="330" r="28" fill="#FFF5EB"/>
+          <text x="150" y="335" text-anchor="middle" font-size="20">📥</text>
+          <text x="150" y="370" text-anchor="middle" font-size="10" fill="#666">Recibir</text>
+          <circle cx="215" cy="330" r="28" fill="#FFF5EB"/>
+          <text x="215" y="335" text-anchor="middle" font-size="20">⚡</text>
+          <text x="215" y="370" text-anchor="middle" font-size="10" fill="#666">Pagar</text>
+          <!-- Transactions -->
+          <rect x="45" y="400" width="210" height="50" rx="8" fill="#f7f7f7"/>
+          <circle cx="70" cy="425" r="15" fill="#E8F5E9"/>
+          <text x="70" y="430" text-anchor="middle" font-size="12">✓</text>
+          <text x="95" y="420" fill="#333" font-size="12" font-weight="500" font-family="sans-serif">Netflix</text>
+          <text x="95" y="438" fill="#999" font-size="10" font-family="sans-serif">Hace 2 horas</text>
+          <text x="245" y="428" text-anchor="end" fill="#333" font-size="12" font-weight="600" font-family="sans-serif">-$12,500</text>
+          <rect x="45" y="460" width="210" height="50" rx="8" fill="#f7f7f7"/>
+          <circle cx="70" cy="485" r="15" fill="#E3F2FD"/>
+          <text x="70" y="490" text-anchor="middle" font-size="12">🛒</text>
+          <text x="95" y="480" fill="#333" font-size="12" font-weight="500" font-family="sans-serif">Mercado</text>
+          <text x="95" y="498" fill="#999" font-size="10" font-family="sans-serif">Ayer</text>
+          <text x="245" y="488" text-anchor="end" fill="#333" font-size="12" font-weight="600" font-family="sans-serif">-$8,900</text>
+        </svg>
+
+        <div class="floating-card card-1">
+          <div class="card-icon green">✓</div>
+          <div class="card-info">
+            <h4>Pago aprobado</h4>
+            <p>$4,500 transferidos</p>
+          </div>
+        </div>
+
+        <div class="floating-card card-2">
+          <div class="card-icon orange">💰</div>
+          <div class="card-info">
+            <h4>Rendimiento diario</h4>
+            <p>+$1,250 hoy</p>
+          </div>
+        </div>
+
+        <div class="floating-card card-3">
+          <div class="card-icon blue">🛡️</div>
+          <div class="card-info">
+            <h4>Compras protegidas</h4>
+            <p>100% seguro</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promos Section -->
+  <section class="promos">
+    <div class="section-header">
+      <span class="section-tag">Promociones</span>
+      <h2>Ofertas que te van a encantar</h2>
+      <p>Descargate la app y aprovechá beneficios exclusivos todos los días</p>
+    </div>
+
+    <div class="promos-grid">
+      <div class="promo-card animate-on-scroll">
+        <div class="promo-image">📱</div>
+        <div class="promo-content">
+          <span class="promo-badge">Hasta 12 cuotas</span>
+          <h3>Cuotas sin interés en Tecnología</h3>
+          <p>Electro, línea blanca y más. Pedí tu tarjeta 100% online y disfrutá las mejores cuotas del mercado.</p>
+          <a href="#">Solicitar tarjeta →</a>
+        </div>
+      </div>
+
+      <div class="promo-card animate-on-scroll">
+        <div class="promo-image" style="background: linear-gradient(135deg, #1a1a1a, #333);">🎬</div>
+        <div class="promo-content">
+          <span class="promo-badge">2x1 todos los días</span>
+          <h3>Cine a mitad de precio</h3>
+          <p>Activá tu 2x1 exclusivo en entradas online todos los días. Ni el finde largo se escapa.</p>
+          <a href="#">Pedir tarjeta →</a>
+        </div>
+      </div>
+
+      <div class="promo-card animate-on-scroll">
+        <div class="promo-image" style="background: linear-gradient(135deg, #C62828, #EF5350);">🍔</div>
+        <div class="promo-content">
+          <span class="promo-badge">30% de descuento</span>
+          <h3>Disfrutá tu comida favorita</h3>
+          <p>Sacá tu tarjeta y disfrutá de descuentos en las cadenas de comida más populares.</p>
+          <a href="#">Ver promos →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="section-header">
+      <span class="section-tag">Productos</span>
+      <h2>Todo en una sola app</h2>
+      <p>La app que centraliza tus finanzas y te ayuda a crecer</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon">💳</div>
+        <h3>Tarjeta de crédito</h3>
+        <p>Pedila 100% online y usala al instante</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon">💵</div>
+        <h3>Préstamos rápidos</h3>
+        <p>Simulá y pedí en minutos, sin vueltas</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon">🏦</div>
+        <h3>Cuenta digital</h3>
+        <p>Tu caja de ahorro gratis y sin costos</p>
+      </div>
+
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-icon">📈</div>
+        <h3>Inversiones</h3>
+        <p>Hacé rendir tu plata todos los días</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account Section -->
+  <section class="account">
+    <div class="account-content">
+      <div class="account-text animate-on-scroll">
+        <span class="section-tag">Cuenta digital</span>
+        <h2>Tu dinero genera dinero</h2>
+        <p>Con MiBilletera tu plata trabaja mientras vos descansás. Obtené rendimientos diarios sobre tu saldo y accedé a dólar cuando quieras.</p>
+        
+        <div class="account-features">
+          <div class="account-feature">
+            <div class="account-feature-icon">💰</div>
+            <div class="account-feature-text">
+              <h4>Rendimientos diarios</h4>
+              <p>Tu plata genera intereses todos los días, sin esfuerzo</p>
+            </div>
+          </div>
+          <div class="account-feature">
+            <div class="account-feature-icon">💵</div>
+            <div class="account-feature-text">
+              <h4>Cuenta en dólares</h4>
+              <p>Comprá y vendé USD cuando quieras, incluso feriados</p>
+            </div>
+          </div>
+          <div class="account-feature">
+            <div class="account-feature-icon">🎯</div>
+            <div class="account-feature-text">
+              <h4>Frascos de ahorro</h4>
+              <p>Organizá tu plata por objetivos y hacé que crezca</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-primary">Abrir mi cuenta</a>
+      </div>
+
+      <div class="account-image animate-on-scroll">
+        <div class="account-card">
+          <div class="account-card-header">
+            <div class="account-card-logo">MiBilletera</div>
+            <div class="account-card-number">•••• •••• •••• 4589</div>
+          </div>
+          <div class="account-card-balance">
+            <label>Saldo disponible</label>
+            <h3>$1,250,000</h3>
+          </div>
+          <div class="account-card-actions">
+            <div class="account-card-action">
+              <span>📤</span>
+              <small>Enviar</small>
+            </div>
+            <div class="account-card-action">
+              <span>📥</span>
+              <small>Recibir</small>
+            </div>
+            <div class="account-card-action">
+              <span>⚡</span>
+              <small>Pagar</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-content">
+      <h2>Empezá hoy mismo</h2>
+      <p>Descargate la app y en 5 minutos tenés tu cuenta activa, lista para usar. Sin costos hidden, sin letra chica.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn btn-white">Descargar gratis</a>
+        <a href="#" class="btn btn-outline-white">Hablar con nosotros</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="footer-logo-icon">M</div>
+            <div class="footer-logo-text">MiBilletera</div>
+          </div>
+          <p>Tu billetera digital para manejar tu plata de forma simple, segura y rentable.</p>
+          <div class="app-buttons">
+            <a href="#" class="app-btn">
+              <span class="app-btn-icon">🍎</span>
+              <div class="app-btn-text">
+                <small>Descargar en</small>
+                <span>App Store</span>
+              </div>
+            </a>
+            <a href="#" class="app-btn">
+              <span class="app-btn-icon">🤖</span>
+              <div class="app-btn-text">
+                <small>Disponible en</small>
+                <span>Google Play</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Tarjetas</h4>
+          <ul>
+            <li><a href="#">Tarjeta de crédito</a></li>
+            <li><a href="#">Tarjeta de débito</a></li>
+            <li><a href="#">Extensión de tarjeta</a></li>
+            <li><a href="#">Cuotas sin interés</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Préstamos</h4>
+          <ul>
+            <li><a href="#">Préstamos online</a></li>
+            <li><a href="#">Para emprendedores</a></li>
+            <li><a href="#">Con mal historial</a></li>
+            <li><a href="#">Cuotas sin tarjeta</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Cuenta</h4>
+          <ul>
+            <li><a href="#">Cuenta en pesos</a></li>
+            <li><a href="#">Cuenta dólar</a></li>
+            <li><a href="#">Cuenta remunerada</a></li>
+            <li><a href="#">Frascos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Nosotros</h4>
+          <ul>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Sumate al equipo</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 MiBilletera. Todos los derechos reservados.</p>
+        <div class="footer-badges">
+          <div class="footer-badge">BCRA</div>
+          <div class="footer-badge">Datos 100% seguros</div>
+          <div class="footer-badge">Soporte 24/7</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    });
+  </script>
+</body>
+</html>
